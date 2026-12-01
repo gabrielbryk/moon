@@ -36,11 +36,6 @@
         }
       ]
     },
-    "daemon": {
-      "title": "daemon",
-      "description": "Enables a daemon that will process heavy tasks in the background, greatly increasing performance of the main thread/executable. @since 2.2.0",
-      "type": "boolean"
-    },
     "defaultProject": {
       "title": "defaultProject",
       "description": "The default/main project within the workspace. When a task is ran without a project, the default will be used. @since 2.0.0",
@@ -171,7 +166,7 @@
       "description": "Requires a specific version of the moon binary.",
       "anyOf": [
         {
-          "type": "string"
+          "$ref": "#/definitions/Range"
         },
         {
           "type": "null"
@@ -221,6 +216,12 @@
             }
           ],
           "markdownDescription": "Configures aspects of the content-addressable storage (CAS) cache. @since 2.3.0"
+        },
+        "unstable_sharedWorktreeCache": {
+          "title": "unstable_sharedWorktreeCache",
+          "description": "Whether to use a shared worktree cache. When enabled, the cache is shared between all VCS worktrees on the same machine. When disabled, each worktree has its own cache.  Only blobs and manifests will be shared, as they are portable. Hashes, locks, states, and more will not be, as they are worktree-specific.  @since 2.5.0",
+          "type": "boolean",
+          "markdownDescription": "Whether to use a shared worktree cache. When enabled, the cache is shared between all VCS worktrees on the same machine. When disabled, each worktree has its own cache.  Only blobs and manifests will be shared, as they are portable. Hashes, locks, states, and more will not be, as they are worktree-specific.  @since 2.5.0"
         }
       },
       "additionalProperties": false
@@ -255,7 +256,7 @@
         },
         "requiredApprovals": {
           "title": "requiredApprovals",
-          "description": "Bitbucket and GitLab only. The number of approvals required for the request to be satisfied. This will be applied to all paths. @since 1.28.0",
+          "description": "bitbucket-legacy and GitLab only. The number of approvals required for the request to be satisfied. This will be applied to all paths. @since 1.28.0",
           "anyOf": [
             {
               "type": "number"
@@ -263,7 +264,8 @@
             {
               "type": "null"
             }
-          ]
+          ],
+          "markdownDescription": "`bitbucket-legacy` and GitLab only. The number of approvals required for the request to be satisfied. This will be applied to all paths. @since 1.28.0"
         },
         "sync": {
           "title": "sync",
@@ -478,11 +480,13 @@
         "asyncAffectedTracking": {
           "title": "asyncAffectedTracking",
           "description": "Track and determine affected projects and tasks asynchronously. @since 2.2.0",
+          "default": true,
           "type": "boolean"
         },
         "asyncGraphBuilding": {
           "title": "asyncGraphBuilding",
           "description": "Build the project and task graphs asynchronously. @since 2.2.0",
+          "default": true,
           "type": "boolean"
         },
         "casOutputsCache": {
@@ -491,9 +495,16 @@
           "type": "boolean",
           "markdownDescription": "Store task outputs in a local CAS (content-addressable storage) cache. @since 2.3.0"
         },
+        "explicitTaskOutputStyle": {
+          "title": "explicitTaskOutputStyle",
+          "description": "Always use the task's outputStyle option, even when running the task as a primary target. @since 2.6.0",
+          "type": "boolean",
+          "markdownDescription": "Always use the task's `outputStyle` option, even when running the task as a primary target. @since 2.6.0"
+        },
         "nativeFileHashing": {
           "title": "nativeFileHashing",
           "description": "Use native file hashing instead of using the VCS. @since 2.3.0",
+          "default": true,
           "type": "boolean"
         }
       },
@@ -720,6 +731,9 @@
       },
       "additionalProperties": false
     },
+    "Range": {
+      "type": "string"
+    },
     "RemoteApi": {
       "description": "The API format of the remote service. @since 1.32.0",
       "type": "string",
@@ -779,6 +793,12 @@
           "title": "localReadOnly",
           "description": "When local, only download matching blobs and do not upload new blobs. Blobs will only be uploaded in CI environments. @since 1.40.0",
           "type": "boolean"
+        },
+        "retryCount": {
+          "title": "retryCount",
+          "description": "The maximum number of times to retry a request that failed with a transient error (connection failure, timeout, 5xx, 429, etc), using exponential backoff. Only applies to HTTP APIs. @since 2.6.0",
+          "default": 3,
+          "type": "number"
         },
         "verifyIntegrity": {
           "title": "verifyIntegrity",
@@ -1037,12 +1057,15 @@
           "$ref": "#/definitions/WorkspaceProjectsConfig"
         },
         {
+          "description": "Using glob patterns. Suffix with moon.* to be distinct.",
           "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "markdownDescription": "Using glob patterns. Suffix with `moon.*` to be distinct."
         },
         {
+          "description": "Using a map of identifiers to file source paths.",
           "type": "object",
           "additionalProperties": {
             "type": "string"
@@ -1054,7 +1077,7 @@
       ]
     },
     "WorkspaceProjectsConfig": {
-      "description": "Configures projects in the workspace, using both globs and explicit source paths.",
+      "description": "Using both glob patterns and file source paths.",
       "type": "object",
       "properties": {
         "globFormat": {

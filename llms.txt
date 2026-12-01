@@ -56,7 +56,7 @@ This file contains links to documentation sections following the llmstxt.org sta
 - [Feature comparison](https://moonrepo.dev/docs/comparison): import {
 - [Affected](https://moonrepo.dev/docs/concepts/affected): Affected is a term to describe when a project or task is _affected by a change_ in the environment
 - [Cache](https://moonrepo.dev/docs/concepts/cache): moon's able to achieve high performance and blazing speeds by implementing a cache that's powered by
-- [File groups](https://moonrepo.dev/docs/concepts/file-group): File groups are a mechanism for grouping similar types of files and environment variables within a
+- [File groups](https://moonrepo.dev/docs/concepts/file-group): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [File patterns](https://moonrepo.dev/docs/concepts/file-pattern): Globs in moon are [Rust-based globs](https://github.com/olson-sean-k/wax), _not_ JavaScript-based.
 - [Projects](https://moonrepo.dev/docs/concepts/project): A project is a library, application, package, binary, tool, etc, that contains source files, test
 - [Query language](https://moonrepo.dev/docs/concepts/query-lang): import VersionLabel from '@site/src/components/Docs/VersionLabel';
@@ -64,7 +64,7 @@ This file contains links to documentation sections following the llmstxt.org sta
 - [Task inheritance](https://moonrepo.dev/docs/concepts/task-inheritance): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [Tasks](https://moonrepo.dev/docs/concepts/task): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [Tokens](https://moonrepo.dev/docs/concepts/token): import VersionLabel from '@site/src/components/Docs/VersionLabel';
-- [Toolchain](https://moonrepo.dev/docs/concepts/toolchain): The toolchain is an internal layer for downloading, installing, and managing tools (languages,
+- [Toolchain](https://moonrepo.dev/docs/concepts/toolchain): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [Workspace](https://moonrepo.dev/docs/concepts/workspace): A workspace is a directory that contains [projects](./project), manages a [toolchain](./toolchain),
 - [.moon/extensions](https://moonrepo.dev/docs/config/extensions): import Tabs from '@theme/Tabs';
 - [Overview](https://moonrepo.dev/docs/config/overview): import Tabs from '@theme/Tabs';
@@ -132,6 +132,7 @@ This file contains links to documentation sections following the llmstxt.org sta
 - [bin](https://moonrepo.dev/docs/proto/commands/bin): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [clean](https://moonrepo.dev/docs/proto/commands/clean): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [completions](https://moonrepo.dev/docs/proto/commands/completions): import Tabs from '@theme/Tabs';
+- [deactivate](https://moonrepo.dev/docs/proto/commands/deactivate): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [debug config](https://moonrepo.dev/docs/proto/commands/debug/config): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [debug env](https://moonrepo.dev/docs/proto/commands/debug/env): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [diagnose](https://moonrepo.dev/docs/proto/commands/diagnose): import VersionLabel from '@site/src/components/Docs/VersionLabel';
@@ -139,6 +140,7 @@ This file contains links to documentation sections following the llmstxt.org sta
 - [install](https://moonrepo.dev/docs/proto/commands/install): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [list-remote](https://moonrepo.dev/docs/proto/commands/list-remote): :::danger
 - [list](https://moonrepo.dev/docs/proto/commands/list): :::danger
+- [lock](https://moonrepo.dev/docs/proto/commands/lock): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [mcp](https://moonrepo.dev/docs/proto/commands/mcp): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [outdated](https://moonrepo.dev/docs/proto/commands/outdated): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [pin](https://moonrepo.dev/docs/proto/commands/pin): import VersionLabel from '@site/src/components/Docs/VersionLabel';
@@ -148,23 +150,26 @@ This file contains links to documentation sections following the llmstxt.org sta
 - [plugin remove](https://moonrepo.dev/docs/proto/commands/plugin/remove): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [plugin search](https://moonrepo.dev/docs/proto/commands/plugin/search): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [regen](https://moonrepo.dev/docs/proto/commands/regen): import VersionLabel from '@site/src/components/Docs/VersionLabel';
-- [run](https://moonrepo.dev/docs/proto/commands/run): The `proto run <tool> [version]` (or `proto r`) command will run a tool after
+- [run](https://moonrepo.dev/docs/proto/commands/run): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [setup](https://moonrepo.dev/docs/proto/commands/setup): The `proto setup` command will setup proto in your current shell by modifying an applicable profile
 - [shell](https://moonrepo.dev/docs/proto/commands/shell): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [status](https://moonrepo.dev/docs/proto/commands/status): import VersionLabel from '@site/src/components/Docs/VersionLabel';
+- [trust](https://moonrepo.dev/docs/proto/commands/trust): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [unalias](https://moonrepo.dev/docs/proto/commands/unalias): import VersionLabel from '@site/src/components/Docs/VersionLabel';
-- [uninstall](https://moonrepo.dev/docs/proto/commands/uninstall): The `proto uninstall <tool> [version]` (or `proto ui`) command will uninstall and remove a tool from
+- [uninstall](https://moonrepo.dev/docs/proto/commands/uninstall): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [unpin](https://moonrepo.dev/docs/proto/commands/unpin): import VersionLabel from '@site/src/components/Docs/VersionLabel';
+- [untrust](https://moonrepo.dev/docs/proto/commands/untrust): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [upgrade](https://moonrepo.dev/docs/proto/commands/upgrade): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [use](https://moonrepo.dev/docs/proto/commands/use): :::danger
 - [versions](https://moonrepo.dev/docs/proto/commands/versions): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [Configuration](https://moonrepo.dev/docs/proto/config): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [Version detection](https://moonrepo.dev/docs/proto/detection): import HeaderLabel from '@site/src/components/Docs/HeaderLabel';
-- [FAQ](https://moonrepo.dev/docs/proto/faq): We wanted to keep with the space theme, and spent quite some time digging through Wikipedia and
+- [FAQ](https://moonrepo.dev/docs/proto/faq): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [What is proto?](https://moonrepo.dev/docs/proto): import HeaderLabel from '@site/src/components/Docs/HeaderLabel';
 - [Install proto](https://moonrepo.dev/docs/proto/install): import HeaderLabel from '@site/src/components/Docs/HeaderLabel';
+- [Lockfiles](https://moonrepo.dev/docs/proto/lockfile): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [Non-WASM plugin](https://moonrepo.dev/docs/proto/non-wasm-plugin): import VersionLabel from '@site/src/components/Docs/VersionLabel';
-- [Plugins](https://moonrepo.dev/docs/proto/plugins): proto supports a pluggable architecture as a means for consumers to integrate and manage custom
+- [Plugins](https://moonrepo.dev/docs/proto/plugins): import VersionLabel from '@site/src/components/Docs/VersionLabel';
 - [Reporting](https://moonrepo.dev/docs/proto/reporting): import HeaderLabel from '@site/src/components/Docs/HeaderLabel';
 - [Tool specification](https://moonrepo.dev/docs/proto/tool-spec): import HeaderLabel from '@site/src/components/Docs/HeaderLabel';
 - [Supported tools](https://moonrepo.dev/docs/proto/tools): import Button from '@site/src/ui/Button';
@@ -286,6 +291,14 @@ This file contains links to documentation sections following the llmstxt.org sta
 - [moon v2.1 - Execution plans, target deps scopes, toolchain/task settings, and more](https://moonrepo.dev/blog/2026-03-16_moon-v2.1): It's been about a month since our major v2.0 release, and we're back with a smaller, but still
 - [moon v2.2 - Daemon, AI skills, async graph building, async affected tracking, and more](https://moonrepo.dev/blog/2026-04-13_moon-v2.2): In this release, we focused entirely on performance improvements, with the introduction of a daemon,
 - [proto v0.57 - OCI plugin distribution, cargo and npm backends](https://moonrepo.dev/blog/2026-05-12_proto-v0.57): In this release, we're shifting how official plugins are distributed, and rolling out two new
-- [moon v2.3 - Task tags, dep cache strategies, native file hashing, CAS cache, and more](https://moonrepo.dev/blog/2026-06-01-moon-v2.3): This release focuses on giving you more control over how tasks are organized, referenced, and
+- [moon v2.3 - Task tags, dep cache strategies, native file hashing, CAS cache, and more](https://moonrepo.dev/blog/2026-06-01_moon-v2.3): This release focuses on giving you more control over how tasks are organized, referenced, and
 - [proto v0.58 - OpenTelemetry and agent-friendly output](https://moonrepo.dev/blog/2026-06-18_proto-v0.58): In this release, we're focusing on observability, and making proto easier to consume from automated
 - [moon v2.4 - Task checks, Ruby toolchain, storage APIs, and much more](https://moonrepo.dev/blog/2026-07-05-moon-v2.4): This release is all about control and trust. We're giving tasks a way to gate, skip, and
+- [proto v0.59 - Java support, a new version parser, improved OpenTelemetry, and more](https://moonrepo.dev/blog/2026-07-23_proto-v0.59): In this release, we're shipping one of our most requested tools to date, Java, alongside a
+- [proto v0.60 - Scoped lockfiles, safe concurrent installs, and new WASM path APIs](https://moonrepo.dev/blog/2026-08-05_proto-v0.60): Our lockfile implementation gets a major overhaul in this release, alongside concurrency-safe
+- [moon v2.5 - OpenTelemetry, shared worktree caching, async engine by default, and more](https://moonrepo.dev/blog/2026-08-14_moon-v2.5): This release is about speed you can feel and visibility you can graph. The async engine we've been
+- [proto v0.61 - Swift support, GPG verification, and immutable lockfiles](https://moonrepo.dev/blog/2026-08-22_proto-v0.61): A new language joins the toolchain, downloads can now be verified with GPG signatures, and
+- [proto v0.62 - Community plugins, shell deactivation, and Zig support](https://moonrepo.dev/blog/2026-09-03_proto-v0.62): Dozens of community tools now install by name alone, shell activation learned how to turn itself
+- [moon v2.6 - Cleanup and wait task dependencies, OpenTelemetry metrics, Pkl type checking, and more](https://moonrepo.dev/blog/2026-10-05_moon-v2.6): This release is all about what happens _around_ your tasks. Dependencies can now run after a task to
+- [proto v0.63 - Trusted configs, Kotlin support, and schema plugins v2](https://moonrepo.dev/blog/2026-10-06_proto-v0.63): This release is all about trust. Configuration files now have to earn it before they can touch your
+- [proto v0.64 - Locking without installing, tool requirements, and custom version sources](https://moonrepo.dev/blog/2026-11-13_proto-v0.64): Lockfiles can now be filled in for every platform without installing a single tool, tools can

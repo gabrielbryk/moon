@@ -88,15 +88,17 @@ else
 	download_url="https://github.com/moonrepo/proto/releases/download/v$version/$target$ext"
 fi
 
-temp_dir="$HOME/.proto/temp/proto/$target"
-download_file="$temp_dir$ext"
-
-if [[ -z "$PROTO_HOME" ]]; then
-	install_dir="$HOME/.proto/bin"
+if [[ -n "$PROTO_HOME" ]]; then
+	home_dir="$PROTO_HOME"
+elif [[ -n "$XDG_DATA_HOME" ]]; then
+	home_dir="$XDG_DATA_HOME/proto"
 else
-	install_dir="$PROTO_HOME/bin"
+	home_dir="$HOME/.proto"
 fi
 
+temp_dir="$home_dir/temp/proto/$target"
+download_file="$temp_dir$ext"
+install_dir="$home_dir/bin"
 bin_path="$install_dir/$bin"
 shim_path="$install_dir/$shim_bin"
 
@@ -106,7 +108,43 @@ if [[ ! -d "$temp_dir" ]]; then
 	mkdir -p "$temp_dir"
 fi
 
-curl --fail --location --progress-bar --output "$download_file" "$download_url"
+download_headers=()
+github_token="${PROTO_GITHUB_TOKEN:-$GITHUB_TOKEN}"
+
+# Release URLs on github.com ignore tokens, so when a token is available,
+# download the asset through the API to avoid unauthenticated rate limits.
+if [[ -n "$github_token" ]]; then
+	if [[ "$version" == "latest" ]]; then
+		release_url="https://api.github.com/repos/moonrepo/proto/releases/latest"
+	else
+		release_url="https://api.github.com/repos/moonrepo/proto/releases/tags/v$version"
+	fi
+
+	asset_url=$(
+		curl --fail --silent --location \
+			--header "Authorization: Bearer $github_token" \
+			--header "Accept: application/vnd.github+json" \
+			"$release_url" |
+			tr -d ' \r\n' | tr ',{}' '\n\n\n' |
+			awk -v name="\"name\":\"$target$ext\"" '
+				/^"url":"https:\/\/api\.github\.com\/repos\/[^"]*\/releases\/assets\/[0-9]+"$/ { url = $0 }
+				$0 == name && url != "" { print substr(url, 8, length(url) - 8); exit }
+			'
+	) || true
+
+	if [[ -n "$asset_url" ]]; then
+		download_url="$asset_url"
+		download_headers=(
+			--header "Authorization: Bearer $github_token"
+			--header "Accept: application/octet-stream"
+		)
+	else
+		echo "Unable to resolve the proto release through the GitHub API, downloading without authentication"
+	fi
+fi
+
+# curl drops the Authorization header when a redirect leaves api.github.com
+curl --fail --location --progress-bar "${download_headers[@]}" --output "$download_file" "$download_url"
 
 if [[ "$ext" == ".zip" ]]; then
 	req_archive "unzip"

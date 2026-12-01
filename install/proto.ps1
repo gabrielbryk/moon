@@ -29,15 +29,17 @@ $DownloadUrl = if ($Version -eq "latest") {
   "https://github.com/moonrepo/proto/releases/download/v${Version}/${Target}.zip"
 }
 
-$TempDir = "${HOME}\.proto\temp\proto\${Target}"
-$DownloadFile = "${TempDir}.zip"
-
-$InstallDir = if ($env:PROTO_HOME) {
-  "$($env:PROTO_HOME)\bin"
+$HomeDir = if ($env:PROTO_HOME) {
+  $env:PROTO_HOME
+} elseif ($env:XDG_DATA_HOME) {
+  "$($env:XDG_DATA_HOME)\proto"
 } else {
-  "${Home}\.proto\bin"
+  "${Home}\.proto"
 }
 
+$TempDir = "${HomeDir}\temp\proto\${Target}"
+$DownloadFile = "${TempDir}.zip"
+$InstallDir =  "${HomeDir}\bin"
 $BinPath = "${InstallDir}\proto.exe"
 $ShimPath = "${InstallDir}\proto-shim.exe"
 
@@ -48,6 +50,45 @@ if (!(Test-Path $TempDir)) {
 }
 
 $wc = New-Object Net.Webclient
+$GitHubToken = if ($env:PROTO_GITHUB_TOKEN) { $env:PROTO_GITHUB_TOKEN } else { $env:GITHUB_TOKEN }
+
+# Release URLs on github.com ignore tokens, so when a token is available,
+# download the asset through the API to avoid unauthenticated rate limits.
+if ($GitHubToken) {
+  $ReleaseUrl = if ($Version -eq "latest") {
+    "https://api.github.com/repos/moonrepo/proto/releases/latest"
+  } else {
+    "https://api.github.com/repos/moonrepo/proto/releases/tags/v${Version}"
+  }
+
+  try {
+    $Release = Invoke-RestMethod -Uri $ReleaseUrl -UseBasicParsing -Headers @{
+      Authorization = "Bearer $GitHubToken"
+      Accept = "application/vnd.github+json"
+    }
+    $Asset = $Release.assets | Where-Object { $_.name -eq "${Target}.zip" } | Select-Object -First 1
+
+    # Resolve the redirect manually to keep the GitHub token from being sent
+    # to the signed storage URL on another host.
+    $Request = [Net.HttpWebRequest]::Create($Asset.url)
+    $Request.AllowAutoRedirect = $false
+    $Request.Accept = "application/octet-stream"
+    $Request.UserAgent = "proto-installer"
+    $Request.Headers.Add("Authorization", "Bearer $GitHubToken")
+    $Response = $Request.GetResponse()
+    $AssetUrl = $Response.Headers["Location"]
+    $Response.Close()
+  } catch {
+    $AssetUrl = $null
+  }
+
+  if ($AssetUrl) {
+    $DownloadUrl = $AssetUrl
+  } else {
+    Write-Output "Unable to resolve the proto release through the GitHub API, downloading without authentication"
+  }
+}
+
 $wc.downloadFile($DownloadUrl, $DownloadFile)
 
 if ($env:PROTO_DEBUG -eq "true") {
